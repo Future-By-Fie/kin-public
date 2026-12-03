@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="kin-maja-title kin-maja-desc">
+  <title id="kin-maja-title">Synthetic profile portrait of Maja</title>
+  <desc id="kin-maja-desc">Original KIN demo illustration of Maja, a fictional person. Not a photograph.</desc>
+  <metadata>Created for KIN by GitHub Copilot at Future-By-Fie's request on 2026-12-03. Original vector artwork; no third-party image was used.</metadata>
+  <defs>
+    <linearGradient id="maja-backdrop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#252A1C"/>
+      <stop offset="1" stop-color="#0F120E"/>
+    </linearGradient>
+    <radialGradient id="maja-halo" cx="50%" cy="42%" r="58%">
+      <stop offset="0" stop-color="#EDE24A" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#EDE24A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="maja-skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E0B994"/>
+      <stop offset="1" stop-color="#BD8C68"/>
+    </linearGradient>
+    <linearGradient id="maja-hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#49392F"/>
+      <stop offset="1" stop-color="#201B18"/>
+    </linearGradient>
+    <linearGradient id="maja-shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#465242"/>
+      <stop offset="1" stop-color="#20271F"/>
+    </linearGradient>
+    <clipPath id="maja-frame"><circle cx="100" cy="100" r="100"/></clipPath>
+  </defs>
+  <g clip-path="url(#maja-frame)">
+    <rect width="200" height="200" fill="url(#maja-backdrop)"/>
+    <circle cx="100" cy="91" r="94" fill="url(#maja-halo)"/>
+    <g fill="none" stroke="#EDE24A" stroke-width="1.5" opacity=".14">
+      <circle cx="100" cy="87" r="61"/>
+      <circle cx="100" cy="87" r="79"/>
+    </g>
+    <path d="M22 204c3-37 28-57 63-62h30c35 5 60 25 63 62z" fill="url(#maja-shirt)"/>
+    <path d="M84 128h32v29c-8 9-24 9-32 0z" fill="#B88360"/>
+    <path d="M78 145c8 9 36 9 44 0l17 9-18 17H79l-18-17z" fill="#D7C8A2"/>
+    <path d="M72 154l28 16 28-16 17 10-13 40H68l-13-40z" fill="url(#maja-shirt)"/>
+    <path d="M87 163l13 12 13-12" fill="none" stroke="#EDE24A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M58 91c-4-31 6-57 27-67 16-8 38-5 52 8 15 14 20 35 15 63l-5 35c-3 15-12 25-24 34l-7-24H84l-8 25c-12-9-21-19-24-34z" fill="url(#maja-hair)"/>
+    <ellipse cx="66" cy="101" rx="7" ry="10" fill="#C28F6A"/>
+    <ellipse cx="134" cy="101" rx="7" ry="10" fill="#C28F6A"/>
+    <path d="M66 79c0-23 14-38 34-38s34 15 34 38v26c0 25-15 42-34 42s-34-17-34-42z" fill="url(#maja-skin)"/>
+    <path d="M63 91c-2-29 12-51 37-54 15-2 30 5 38 19-9 0-17-4-24-10-10 12-27 19-49 20 1 11 0 19-2 25z" fill="url(#maja-hair)"/>
+    <path d="M69 84c4-5 11-7 18-5M113 79c7-2 14 0 18 5" fill="none" stroke="#352820" stroke-width="3" stroke-linecap="round"/>
+    <path d="M76 94c4-3 8-3 12 0M112 94c4-3 8-3 12 0" fill="none" stroke="#34261F" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="84" cy="100" rx="3.2" ry="4" fill="#211B18"/>
+    <ellipse cx="116" cy="100" rx="3.2" ry="4" fill="#211B18"/>
+    <path d="M100 101c-1 6-3 10-2 12 1 2 3 2 5 1" fill="none" stroke="#A87559" stroke-width="2" stroke-linecap="round"/>
+    <path d="M91 122c5 5 13 5 18 0" fill="none" stroke="#834F42" stroke-width="2.7" stroke-linecap="round"/>
+    <ellipse cx="75" cy="111" rx="6" ry="3" fill="#D88F78" opacity=".25"/>
+    <ellipse cx="125" cy="111" rx="6" ry="3" fill="#D88F78" opacity=".25"/>
+    <circle cx="64" cy="111" r="3" fill="#EDE24A"/>
+    <circle cx="136" cy="111" r="3" fill="#EDE24A"/>
+  </g>
+</svg>
