@@ -1,10 +1,10 @@
 # KIN – A new way to discover family origins and migration stories.
 
-KIN is an **Open Collaboration Project** by Future-by-Fie. We welcome passionate
-contributors who want to help shape the project, review its architecture, test
-features, and suggest improvements. This repository is not recruiting paid
-developers or contractors. Product direction, roadmap, and commercial decisions
-remain with Future-by-Fie.
+KIN is an **Open Collaboration Project** by Future-by-Fie. We welcome curious
+people who want to explore the project, discuss its direction, test the prototype,
+and share feedback. This repository is not recruiting paid developers or
+contractors. Product direction, roadmap, and commercial decisions remain with
+Future-by-Fie.
 
 The proposed [KIN Source Review & Collaboration License](LICENSE) and
 [Contributor License Agreement](CONTRIBUTOR-LICENSE-AGREEMENT.md) are drafts for
@@ -94,15 +94,18 @@ merging code contributions.**
 The Contributor License Agreement (CLA) is still under review. A formal contribution
 process will be announced once the agreement has been approved and activated.
 
-Please use GitHub Issues for questions, suggestions and feedback. Do not submit code
-contributions until the formal process is announced.
+Please use **GitHub Discussions** for general questions, ideas and feedback. Use
+**GitHub Issues** to report concrete bugs and technical problems. Do not submit
+code contributions or pull requests until the formal contribution process is
+announced after the CLA has been approved and activated.
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks, and the project's
-privacy and synthetic-data boundaries. The instructions are provided for review
-and local evaluation; they do not mean code contributions are currently being
-accepted.
+privacy and synthetic-data boundaries. These instructions are provided for review
+and local evaluation only. **Code contributions and pull requests are not being
+accepted** until the CLA is approved, activated, and a formal contribution process
+has been announced.
 
 ## Licensing
 
