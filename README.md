@@ -74,7 +74,7 @@ real kinship inference. Consent from the other person is faked with a timer.
 ## Current prototype scope
 - **18+ gate:** `/welcome` asks for a simple "I am 18 or older" self-confirmation (no birth date). It is saved in this browser only and is not age verification. Every page except landing, welcome, privacy and how-it-works redirects there until confirmed.
 - **My Origins (`/origins`)** is the home screen: add, edit and remove places with a short story, labelled "You added this" or "Documented (not verified by KIN)". Stored in `localStorage` (`kin.origins.v1`) only; nothing is verified or shared.
-- **KIN Day (`/kin-day`)**: optional 18th-birthday milestone. It grants no consent and does not turn on Radar.
+- **KIN Day (`/kin-day`):** optional 18th-birthday milestone. It grants no consent and does not turn on Radar.
 
 ## Origins map
 - `/origins` opens on an interactive MapLibre GL JS map using OpenFreeMap's dark OpenStreetMap-based vector style. Country borders, place labels, pan and zoom come from that public style; OpenStreetMap attribution remains visible. Opening the map makes third-party tile requests, but KIN has no map API key, account or backend proxy.
@@ -83,10 +83,26 @@ real kinship inference. Consent from the other person is faked with a timer.
 - If tiles or WebGL fail, KIN shows a retryable textual fallback; saved origins and stories remain available.
 - Settings → Reset demo clears demo connections, saved origins, the 18+ confirmation and the KIN Day dismissal, then returns to `/welcome`.
 
+## Public review and feedback
+
+KIN is publicly visible so developers, designers and interested people can explore
+the project, review its architecture, test the prototype and share feedback.
+
+**At this stage, we welcome feedback and discussion, but we are not accepting or
+merging code contributions.**
+
+The Contributor License Agreement (CLA) is still under review. A formal contribution
+process will be announced once the agreement has been approved and activated.
+
+Please use GitHub Issues for questions, suggestions and feedback. Do not submit code
+contributions until the formal process is announced.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks, and the project's
-privacy and synthetic-data boundaries.
+privacy and synthetic-data boundaries. The instructions are provided for review
+and local evaluation; they do not mean code contributions are currently being
+accepted.
 
 ## Licensing
 
