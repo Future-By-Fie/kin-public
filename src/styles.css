@@ -309,6 +309,13 @@ a:focus-visible, .match-card:focus-visible, .settings-row:focus-visible, .bottom
   .kin-map-panel { right: auto; width: 340px; }
 }
 .story-timeline { border-left: 1px solid var(--border); }
+.discovery-map-surface .kin-map-stage { height: 240px; }
+.journey-landing .kin-map .maplibregl-ctrl-attrib.maplibregl-compact { max-width: calc(100% - 20px); background: var(--glass); color: var(--muted-foreground); box-sizing: border-box; }
+.journey-landing .kin-map .maplibregl-ctrl-attrib.maplibregl-compact-show { padding: 4px 32px 4px 8px; }
+.journey-landing .kin-map .maplibregl-ctrl-attrib-inner { white-space: normal; overflow-wrap: anywhere; line-height: 16px; }
+.discovery-map .kin-map-marker[data-kind="demo-signal"]::before { width: 10px; height: 10px; border: 2px solid var(--signal); background: var(--card); box-shadow: none; }
+.discovery-map .kin-map-marker[data-kind="demo-signal"]::after { border-color: var(--signal); animation: discovery-signal-pulse 3s ease-out infinite; }
+@keyframes discovery-signal-pulse { from { scale: .6; opacity: .6; } to { scale: 1.25; opacity: 0; } }
 .story-step::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--primary); }
 .story-step[data-src="documented"]::before { background: var(--signal); }
 .story-step[data-src="family_story"]::before { background: var(--muted-foreground); }

@@ -2,7 +2,7 @@ import { ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useCallback, useMemo, useState } from "react";
 import { Pencil, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { buildMapData } from "@/lib/kin/map-data";
+import { buildMapData, groupMarkers } from "@/lib/kin/map-data";
 import { MAP_COPY } from "@/lib/kin/places";
 import { ENTRY_LABEL, type OriginEntry } from "@/lib/kin/origins-store";
 import { SOURCE_LABEL, type Story } from "@/lib/kin/stories-store";
@@ -29,6 +29,7 @@ export function OriginsMap({
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
   const data = useMemo(() => buildMapData(list, stories), [list, stories]);
+  const mappedLocationCount = groupMarkers(data.markers).length;
   const selected = data.markers.find((marker) => marker.id === selectedId) ?? null;
   const group = selectedGroup.flatMap((id) => {
     const item = data.markers.find((marker) => marker.id === id);
@@ -143,7 +144,10 @@ export function OriginsMap({
       <figure className="kin-map rounded-2xl border border-border overflow-hidden">
         <div className="map-heading">
           <figcaption className="eyebrow">Your origin map</figcaption>
-          <span>{list.length === 1 ? "1 place" : `${list.length} places`}</span>
+          <span>
+            {mappedLocationCount} approximate mapped{" "}
+            {mappedLocationCount === 1 ? "location" : "locations"}
+          </span>
         </div>
         <div className="kin-map-stage">
           {status !== "error" && (
@@ -168,7 +172,7 @@ export function OriginsMap({
               Loading the world map…
             </div>
           )}
-          {status === "ready" && list.length === 0 && (
+          {status === "ready" && data.markers.length === 0 && data.unmapped.length === 0 && (
             <div className="kin-map-empty" role="status">
               <p>Add your first place</p>
               <span>Your origins stay in this browser.</span>

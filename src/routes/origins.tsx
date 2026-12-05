@@ -256,9 +256,15 @@ function Origins() {
       </section>
 
       <datalist id="kin-places">
-        {KNOWN_PLACES.map((k) => (
-          <option key={k.name} value={k.name} />
-        ))}
+        {[...KNOWN_PLACES.map((k) => k.name), ...list.map((o) => o.place)]
+          .filter((place): place is string => typeof place === "string")
+          .map((place) => place.trim())
+          .filter(
+            (place, index, places) =>
+              place.length > 0 &&
+              places.findIndex((p) => p.toLowerCase() === place.toLowerCase()) === index,
+          )
+          .map((place) => <option key={place} value={place} />)}
       </datalist>
       <StoryEditor
         initial={storyEdit?.form ?? null}

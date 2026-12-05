@@ -79,10 +79,27 @@ describe("Origin Map interaction", () => {
   it("shows story provenance without implying verification", async () => {
     render(<OriginsMap list={[]} stories={[story]} />);
     fireEvent.click(await screen.findByRole("button", { name: "Mock Lund" }));
+    expect(screen.queryByText("Add your first place")).not.toBeInTheDocument();
     expect(screen.getByText("Synthetic family move")).toBeVisible();
     expect(screen.getByText("Family story")).toBeVisible();
     expect(screen.getByText("Your words. Not verified by KIN.")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Edit" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Mock Stockholm" }));
+    expect(screen.getByRole("heading", { name: "Stockholm" })).toBeVisible();
+  });
+
+  it("keeps unknown-only stories unmapped without showing the first-place overlay", async () => {
+    const step = story.steps[0];
+    if (!step) throw new Error("Missing synthetic story step");
+    const unknown: Story = {
+      ...story,
+      steps: [{ ...step, from: "Synthetic Unknown A", to: "Synthetic Unknown B" }],
+    };
+    render(<OriginsMap list={[]} stories={[unknown]} />);
+    await screen.findByTestId("mock-map");
+    expect(screen.queryByText("Add your first place")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Mock / })).not.toBeInTheDocument();
+    expect(screen.getByText(/Synthetic Unknown A, Synthetic Unknown B/)).toBeVisible();
   });
 
   it("keeps an intentional empty state without creating a selectable point", async () => {

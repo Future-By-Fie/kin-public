@@ -53,16 +53,32 @@ describe("interactive map data", () => {
   });
 
   it("does not duplicate a stayed-in-one-place story step", () => {
+    const step = story.steps[0];
+    if (!step) throw new Error("Missing synthetic story step");
     const stayed: Story = {
       ...story,
-      steps: [{ ...story.steps[0]!, from: "Lund", to: "Lund" }],
+      steps: [{ ...step, from: "Lund", to: "Lund" }],
     };
     expect(buildMapData([], [stayed]).markers).toHaveLength(1);
+  });
+
+  it("does not invent markers or connecting legs for unknown story endpoints", () => {
+    const step = story.steps[0];
+    if (!step) throw new Error("Missing synthetic story step");
+    const unknown: Story = {
+      ...story,
+      steps: [{ ...step, from: "Synthetic Unknown A", to: "Synthetic Unknown B" }],
+    };
+    const data = buildMapData([], [unknown]);
+    expect(data.markers).toEqual([]);
+    expect(data.storyLegs).toEqual([]);
+    expect(data.unmapped).toEqual(["Synthetic Unknown A", "Synthetic Unknown B"]);
   });
 
   it("groups coincident entries without altering their coordinates", () => {
     const data = buildMapData([origin("a", "Lund"), origin("b", "Lund")], [story]);
     const groups = groupMarkers(data.markers);
+    expect(groups).toHaveLength(2);
     const lund = groups.find((g) => g.coordinates[0] === 13.2);
     expect(lund?.items).toHaveLength(3);
     expect(lund?.items.every((m) => m.coordinates[0] === 13.2 && m.coordinates[1] === 55.7)).toBe(
