@@ -1,116 +1,99 @@
-# KIN – A new way to discover family origins and migration stories.
+# KIN — Discovery before identity
 
-KIN is an **Open Collaboration Project** by Future-by-Fie. We welcome curious
-people who want to explore the project, discuss its direction, test the prototype,
-and share feedback. This repository is not recruiting paid developers or
-contractors. Product direction, roadmap, and commercial decisions remain with
-Future-by-Fie.
+KIN is a privacy-first product concept exploring how people might discover shared
+origins and migration stories before revealing personal identity.
 
-The proposed [KIN Source Review & Collaboration License](LICENSE) and
-[Contributor License Agreement](CONTRIBUTOR-LICENSE-AGREEMENT.md) are drafts for
-review and are not yet approved or in effect.
+**KIN is a prototype, not a production service.** The current repository demonstrates
+selected product flows using synthetic/demo data and browser-local storage. It does
+not perform real DNA analysis, verify relatives or ancestry, authenticate users,
+provide a production backend, or use live device location.
 
-KIN is a **clickable proof of concept**, not a production app. It demonstrates a
-consent-first way to discover *possible* family connections nearby, where identities
-stay hidden until both sides opt in.
+## What the prototype demonstrates
 
-**Everything is synthetic.** There is no real DNA analysis, no real relatives, no
-device location, no identity verification, no secure matching, no accounts and no
-backend. "Lund, Sweden", distances and "connection confidence" are fictional values.
+- A guided introduction and self-confirmed 18+ entry gate.
+- My Origins: users can add, edit and remove places and personal context.
+- Migration Stories: users can record ordered journey steps in their own words.
+- An interactive origins map using MapLibre and a public OpenFreeMap style.
+- Demo discovery, consent, reveal and chat flows using synthetic data.
+- Privacy-oriented product language: discovery before identity; no inferred kinship.
+
+The prototype must never be represented as verifying ancestry, family relationships,
+identity, location or historical migration routes. Place matching on the map is
+based on a fixed list of known places; unknown places are not guessed.
+
+## Current technical stack
+
+- React 19 and TypeScript
+- TanStack Start and TanStack Router
+- Vite
+- Tailwind CSS
+- MapLibre GL JS
+- Vitest and Testing Library
+- ESLint and Prettier
+- Bun lockfile and Bun-based CI
+
+The exact dependency versions are maintained in `package.json` and `bun.lock`.
+The GitHub Actions workflow is defined in `.github/workflows/ci.yml`.
 
 ## Run locally
 
-Install Node.js 22 or newer and Bun 1.4.5, then run:
+Requirements: Node.js 22 and Bun 1.4.5 (matching CI).
 
 ```sh
 bun install --frozen-lockfile
-bun run dev     # local dev server
-bun run lint    # ESLint + Prettier
-bun run test    # Vitest (unit + component tests)
-bun run build   # production build
+bun run dev
 ```
 
-The checked-in `bun.lock` is the dependency lockfile; use Bun for installs so the
-dependency graph stays reproducible. CI pins Bun 1.4.5 and runs the same
-commands on Node.js 22.
+Useful checks:
 
-## Architecture
+```sh
+bun run test
+bun run lint
+bun run build
+```
 
-- **TanStack Start + React 19**, file routes in `src/routes` (one route per screen,
-  each with `noindex` metadata).
-- **`src/lib/kin/service.ts`** — typed, in-memory demo adapter. All fixtures
-  (`mock-data.ts`), matching, consent, messages and block/report state live here so a
-  real API can replace it without touching screens. State lives in the browser tab
-  only and resets on reload.
-- **`src/lib/kin/discovery.ts`** — pure rules for when discovery/reveal is allowed.
-- **`src/components/kin/demo-context.tsx`** — session-only preferences (discovery on/off,
-  consent) in React context.
+## Important implementation boundaries
 
-## Implemented
+- My Origins and Migration Stories are stored in browser `localStorage`
+  (`kin.origins.v1` and `kin.stories.v1`).
+- These records are user-entered and are not verified by KIN.
+- Demo discovery, matches, consent and chat are simulated; do not treat them as
+  real people, real matching or enforceable consent.
+- Map coordinates are approximate entries from the project's fixed place list.
+  KIN does not geocode unknown place names or access device location.
+- Some demo/session state is in memory and may reset on reload.
+- No production authentication, API, database, moderation service or server-side
+  privacy enforcement is present.
 
-- Onboarding → enable (simulated location, no permission requested) → radar → match
-  detail → mutual-consent reveal (other side's consent is simulated) → chat.
-- Identity-returning methods require both consents; discovery methods never return
-  names. Hidden identities are simply not rendered — no blur is used, and nothing in
-  the UI should be read as protecting underlying data.
-- "Stop discovery" on the radar; privacy and settings toggles; demo reset.
-- Block and Report in chat are **local UI state only** — not enforced or sent anywhere.
-- Message input is trimmed and length-limited; ids are validated; no raw HTML rendering;
-  no secrets in client code.
+## Development roadmap
 
-## Limitations
+The next engineering milestone is **M1 — Origins and Stories data access boundary**.
+The aim is to isolate the current local-storage implementation behind a typed,
+Promise-based API so a future backend can replace the adapter without rewriting
+the screen components.
 
-No persistence, auth, server-side consent enforcement, moderation, real location or
-real kinship inference. Consent from the other person is faked with a timer.
+M1 is planned but is not yet implemented on the default branch. See
+[DEVELOPMENT-HANDOFF.md](DEVELOPMENT-HANDOFF.md) for scope, architecture notes,
+acceptance criteria and developer guidance.
 
-## Next steps
+## Developer handoff
 
-1. Define a server API matching `service.ts` and enforce consent/blocks server-side.
-2. Add accounts, abuse reporting with a real moderation path, and audit logging.
-3. Privacy/legal review (GDPR, special-category data) before any real ancestry or
-   location data is considered.
-4. End-to-end tests (Playwright) for the full journey.
+This repository is intended to make the concept and prototype understandable to
+developers who may evaluate or continue the work. Start with
+[DEVELOPMENT-HANDOFF.md](DEVELOPMENT-HANDOFF.md), then inspect the route and
+store files referenced there.
 
-## Current prototype scope
-- **18+ gate:** `/welcome` asks for a simple "I am 18 or older" self-confirmation (no birth date). It is saved in this browser only and is not age verification. Every page except landing, welcome, privacy and how-it-works redirects there until confirmed.
-- **My Origins (`/origins`)** is the home screen: add, edit and remove places with a short story, labelled "You added this" or "Documented (not verified by KIN)". Stored in `localStorage` (`kin.origins.v1`) only; nothing is verified or shared.
-- **KIN Day (`/kin-day`):** optional 18th-birthday milestone. It grants no consent and does not turn on Radar.
+Before implementing production features, review privacy, security, legal and
+data-protection implications. Real genetic, ancestry or location data would require
+a separate product, technical and legal assessment.
 
-## Origins map
-- `/origins` opens on an interactive MapLibre GL JS map using OpenFreeMap's dark OpenStreetMap-based vector style. Country borders, place labels, pan and zoom come from that public style; OpenStreetMap attribution remains visible. Opening the map makes third-party tile requests, but KIN has no map API key, account or backend proxy.
-- Yellow points come only from places you entered, matched exactly against the fixed approximate coordinates in `src/lib/kin/places.ts`. Teal points come from your existing migration stories. This is not geocoding or device location. Unknown places are listed under "Not on the map" and never guessed.
-- "Show as a journey" links places in order of the era you typed. It is labelled "Your order, not verified". Story lines follow only the steps you entered and do not verify a route.
-- If tiles or WebGL fail, KIN shows a retryable textual fallback; saved origins and stories remain available.
-- Settings → Reset demo clears demo connections, saved origins, the 18+ confirmation and the KIN Day dismissal, then returns to `/welcome`.
+## Feedback and collaboration
 
-## Public review and feedback
+At this stage, feedback, questions and technical discussion are welcome. Please
+check the repository's contribution and licensing documents before proposing code
+contributions; any draft agreement or license must not be treated as approved
+unless explicitly stated in the relevant document.
 
-KIN is publicly visible so developers, designers and interested people can explore
-the project, review its architecture, test the prototype and share feedback.
+## Project
 
-**At this stage, we welcome feedback and discussion, but we are not accepting or
-merging code contributions.**
-
-The Contributor License Agreement (CLA) is still under review. A formal contribution
-process will be announced once the agreement has been approved and activated.
-
-Please use **GitHub Discussions** for general questions, ideas and feedback. Use
-**GitHub Issues** to report concrete bugs and technical problems. Do not submit
-code contributions or pull requests until the formal contribution process is
-announced after the CLA has been approved and activated.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks, and the project's
-privacy and synthetic-data boundaries. These instructions are provided for review
-and local evaluation only. **Code contributions and pull requests are not being
-accepted** until the CLA is approved, activated, and a formal contribution process
-has been announced.
-
-## Licensing
-
-The proposed [KIN Source Review & Collaboration License](LICENSE) and
-[Contributor License Agreement](CONTRIBUTOR-LICENSE-AGREEMENT.md) are drafts
-pending owner review. Third-party components retain their own licenses; see
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and `THIRD-PARTY-LICENSES/`.
-Do not assume that a third-party license applies to the KIN project as a whole.
+KIN is an independent concept by Future-by-Fie.
