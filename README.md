@@ -18,6 +18,10 @@ stay hidden until both sides opt in.
 device location, no identity verification, no secure matching, no accounts and no
 backend. "Lund, Sweden", distances and "connection confidence" are fictional values.
 
+For a concise, evidence-based overview of implemented demo features, limitations,
+API boundaries and developer handover, see
+[**KIN v0.2 — Public Demo & Developer Readiness**](docs/DEVELOPER-READINESS.md).
+
 ## Run locally
 
 Install Node.js 22 or newer and Bun 1.4.5, then run:
