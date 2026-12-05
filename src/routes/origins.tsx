@@ -264,7 +264,9 @@ function Origins() {
               place.length > 0 &&
               places.findIndex((p) => p.toLowerCase() === place.toLowerCase()) === index,
           )
-          .map((place) => <option key={place} value={place} />)}
+          .map((place) => (
+            <option key={place} value={place} />
+          ))}
       </datalist>
       <StoryEditor
         initial={storyEdit?.form ?? null}
