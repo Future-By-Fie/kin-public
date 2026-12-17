@@ -8,6 +8,14 @@ selected product flows using synthetic/demo data and browser-local storage. It d
 not perform real DNA analysis, verify relatives or ancestry, authenticate users,
 provide a production backend, or use live device location.
 
+> **Licensing status: no license is currently in effect for KIN.**
+> The file [LICENSE-DRAFT.md](LICENSE-DRAFT.md) is a proposal for review only. It
+> has not been approved or adopted and grants no permissions. Public repository
+> visibility is not a license to reuse, modify, distribute or commercially exploit
+> KIN materials. Any permission beyond ordinary viewing must be agreed in writing
+> with the applicable rights holder. Third-party components remain subject to
+> their own licenses and terms.
+
 ## What the prototype demonstrates
 
 - A guided introduction and self-confirmed 18+ entry gate.
@@ -91,8 +99,8 @@ a separate product, technical and legal assessment.
 
 At this stage, feedback, questions and technical discussion are welcome. Please
 check the repository's contribution and licensing documents before proposing code
-contributions; any draft agreement or license must not be treated as approved
-unless explicitly stated in the relevant document.
+contributions. No license or collaboration permission is currently in effect;
+any proposed agreement must be separately approved and adopted in writing.
 
 ## Project
 
