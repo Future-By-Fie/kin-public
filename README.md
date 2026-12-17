@@ -78,8 +78,11 @@ acceptance criteria and developer guidance.
 
 ## Developer handoff
 
-This repository is intended to make the concept and prototype understandable to
-developers who may evaluate or continue the work. Start with
+For a product-level introduction to KIN, its current prototype, technical
+architecture, limitations, roadmap and collaboration opportunities, start with the
+[Developer Overview](docs/DEVELOPER_OVERVIEW.md).
+
+For implementation details and the next engineering milestone, continue with
 [DEVELOPMENT-HANDOFF.md](DEVELOPMENT-HANDOFF.md), then inspect the route and
 store files referenced there.
 
