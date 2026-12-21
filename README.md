@@ -35,6 +35,10 @@ based on a fixed list of known places; unknown places are not guessed.
 The exact dependency versions are maintained in `package.json` and `bun.lock`.
 The GitHub Actions workflow is defined in `.github/workflows/ci.yml`.
 
+For a concise, evidence-based overview of implemented demo features, limitations,
+API boundaries and developer handover, see
+[**KIN v0.2 — Public Demo & Developer Readiness**](docs/DEVELOPER-READINESS.md).
+
 ## Run locally
 
 Requirements: Node.js 22 and Bun 1.4.5 (matching CI).
