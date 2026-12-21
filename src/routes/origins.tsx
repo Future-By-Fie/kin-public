@@ -26,26 +26,15 @@ import { AppShell, DemoNote } from "@/components/kin/shell";
 import { OriginsMap } from "@/components/kin/origins-map";
 import { StoryEditor, emptyStory } from "@/components/kin/story-editor";
 import { StoryTimeline } from "@/components/kin/story-timeline";
-import {
-  loadStories,
-  newPlacesFrom,
-  removeStory,
-  saveStory,
-  type Story,
-  type StoryInput,
-} from "@/lib/kin/stories-store";
+import { newPlacesFrom } from "@/lib/kin/stories-store";
+import type { Story, StoryInput } from "@/lib/kin/api/contracts";
 import { KNOWN_PLACES } from "@/lib/kin/places";
 import { pageHead } from "@/lib/kin/queries";
-import {
-  addOrigin,
-  ENTRY_LABEL,
-  LIMITS,
-  loadOrigins,
-  removeOrigin,
-  updateOrigin,
-  type OriginEntry,
-  type OriginInput,
-} from "@/lib/kin/origins-store";
+import { ENTRY_LABEL, LIMITS } from "@/lib/kin/origins-store";
+import type { OriginEntry, OriginInput } from "@/lib/kin/api/contracts";
+import { useKinApi } from "@/components/kin/kin-api-context";
+import { KinApiErrorNotice } from "@/components/kin/kin-api-error";
+import { kinApiErrorMessage } from "@/components/kin/kin-api-error-message";
 
 export const Route = createFileRoute("/origins")({
   head: () =>
@@ -63,6 +52,7 @@ const empty: OriginInput = {
 const DAY_KEY = "kin.kinday.dismissed";
 
 function Origins() {
+  const api = useKinApi();
   const [list, setList] = useState<OriginEntry[]>([]);
   const [editing, setEditing] = useState<{ id?: string; form: OriginInput } | null>(null);
   const [removing, setRemoving] = useState<OriginEntry | null>(null);
@@ -73,21 +63,33 @@ function Origins() {
   const [storyEdit, setStoryEdit] = useState<{ id?: string; form: StoryInput } | null>(null);
   const [storyRemoving, setStoryRemoving] = useState<Story | null>(null);
   useEffect(() => {
-    setList(loadOrigins(localStorage));
-    setStories(loadStories(localStorage));
+    let active = true;
+    void Promise.all([api.origins.list(), api.stories.list()])
+      .then(([origins, migrationStories]) => {
+        if (!active) return;
+        setList(origins);
+        setStories(migrationStories);
+      })
+      .catch((e: unknown) => {
+        if (active) setError(kinApiErrorMessage("load", e));
+      });
     setShowDay(localStorage.getItem(DAY_KEY) !== "1");
-  }, []);
-  const save = () => {
+    return () => {
+      active = false;
+    };
+  }, [api]);
+  const save = async () => {
     if (!editing) return;
+    setError("");
     try {
       setList(
         editing.id
-          ? updateOrigin(localStorage, editing.id, editing.form)
-          : addOrigin(localStorage, editing.form),
+          ? await api.origins.update(editing.id, editing.form)
+          : await api.origins.create(editing.form),
       );
       setEditing(null);
     } catch (e) {
-      setError((e as Error).message);
+      setError(kinApiErrorMessage("save-origin", e));
     }
   };
   const set = (k: keyof OriginInput, v: string) =>
@@ -104,6 +106,7 @@ function Origins() {
         <p className="text-sm text-muted-foreground mt-2">
           Only in this browser. Nothing shared. Not verified by KIN.
         </p>
+        <KinApiErrorNotice message={error} />
         <Link
           to="/dna"
           className="mt-4 block rounded-xl border border-border bg-glass px-4 py-3 text-sm hover:border-primary/40"
@@ -272,20 +275,38 @@ function Origins() {
         initial={storyEdit?.form ?? null}
         isEdit={!!storyEdit?.id}
         onClose={() => setStoryEdit(null)}
-        onSave={(form, alsoSave) => {
-          setStories(saveStory(localStorage, form, storyEdit?.id));
-          if (alsoSave) {
-            let next = list;
-            for (const place of newPlacesFrom(form, list))
-              next = addOrigin(
-                localStorage,
-                { place, country: "", era: "", story: "", provenance: "self_reported" },
-                `o-${Date.now()}-${next.length}`,
-              );
-            setList(next);
-          }
-          setStoryEdit(null);
-        }}
+        onSave={(form, alsoSave) =>
+          void (async () => {
+            setError("");
+            try {
+              setStories(await api.stories.save(form, storyEdit?.id));
+            } catch (e) {
+              setError(kinApiErrorMessage("save-story", e));
+              return;
+            }
+            if (alsoSave) {
+              try {
+                let next = list;
+                for (const place of newPlacesFrom(form, list))
+                  next = await api.origins.create(
+                    {
+                      place,
+                      country: "",
+                      era: "",
+                      story: "",
+                      provenance: "self_reported",
+                    },
+                    `o-${Date.now()}-${next.length}`,
+                  );
+                setList(next);
+              } catch (e) {
+                setError(kinApiErrorMessage("save-origin", e));
+                return;
+              }
+            }
+            setStoryEdit(null);
+          })()
+        }
       />
       <AlertDialog open={!!storyRemoving} onOpenChange={(o) => !o && setStoryRemoving(null)}>
         <AlertDialogContent>
@@ -298,10 +319,17 @@ function Origins() {
           <AlertDialogFooter>
             <AlertDialogCancel>Keep</AlertDialogCancel>
             <AlertDialogAction
-              onClick={() => {
-                if (storyRemoving) setStories(removeStory(localStorage, storyRemoving.id));
-                setStoryRemoving(null);
-              }}
+              onClick={() =>
+                void (async () => {
+                  setError("");
+                  try {
+                    if (storyRemoving) setStories(await api.stories.remove(storyRemoving.id));
+                    setStoryRemoving(null);
+                  } catch (e) {
+                    setError(kinApiErrorMessage("remove-story", e));
+                  }
+                })()
+              }
             >
               Delete
             </AlertDialogAction>
@@ -320,7 +348,7 @@ function Origins() {
               className="space-y-3"
               onSubmit={(e) => {
                 e.preventDefault();
-                save();
+                void save();
               }}
             >
               <div>
@@ -381,11 +409,6 @@ function Origins() {
                   </label>
                 ))}
               </fieldset>
-              {error && (
-                <p role="alert" className="text-sm text-destructive">
-                  {error}
-                </p>
-              )}
               <Button type="submit" variant="kin" className="w-full">
                 Save
               </Button>
@@ -403,10 +426,17 @@ function Origins() {
           <AlertDialogFooter>
             <AlertDialogCancel>Keep</AlertDialogCancel>
             <AlertDialogAction
-              onClick={() => {
-                if (removing) setList(removeOrigin(localStorage, removing.id));
-                setRemoving(null);
-              }}
+              onClick={() =>
+                void (async () => {
+                  setError("");
+                  try {
+                    if (removing) setList(await api.origins.remove(removing.id));
+                    setRemoving(null);
+                  } catch (e) {
+                    setError(kinApiErrorMessage("remove-origin", e));
+                  }
+                })()
+              }
             >
               Remove
             </AlertDialogAction>

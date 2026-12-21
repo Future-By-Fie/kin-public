@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { DemoProvider } from "@/components/kin/demo-context";
 import { RequireAdult } from "@/components/kin/require-adult";
+import { KinApiProvider } from "@/components/kin/kin-api-context";
 
 function NotFoundComponent() {
   return (
@@ -123,11 +124,13 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <DemoProvider>
-        <RequireAdult>
-          <Outlet />
-        </RequireAdult>
-      </DemoProvider>
+      <KinApiProvider>
+        <DemoProvider>
+          <RequireAdult>
+            <Outlet />
+          </RequireAdult>
+        </DemoProvider>
+      </KinApiProvider>
     </QueryClientProvider>
   );
 }

@@ -67,14 +67,15 @@ bun run build
 
 ## Development roadmap
 
-The next engineering milestone is **M1 — Origins and Stories data access boundary**.
-The aim is to isolate the current local-storage implementation behind a typed,
-Promise-based API so a future backend can replace the adapter without rewriting
-the screen components.
+**M1 — Origins and Stories data access boundary** implements a typed,
+Promise-based API between the Origins/Stories screen and the existing
+browser-local stores. The local adapter preserves `kin.origins.v1` and
+`kin.stories.v1`, including existing records and validation behavior.
 
-M1 is planned but is not yet implemented on the default branch. See
-[DEVELOPMENT-HANDOFF.md](DEVELOPMENT-HANDOFF.md) for scope, architecture notes,
-acceptance criteria and developer guidance.
+This is still a browser prototype: the adapter is local-only, and no backend,
+authentication or external storage service is introduced. See
+[DEVELOPMENT-HANDOFF.md](DEVELOPMENT-HANDOFF.md) for architecture, acceptance
+criteria and future-backend replacement guidance.
 
 ## Developer handoff
 

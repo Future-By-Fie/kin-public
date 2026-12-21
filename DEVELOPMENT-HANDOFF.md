@@ -20,16 +20,20 @@ Do not describe a demo match as a verified relative or a genetic result.
 
 ## 2. Current implementation map
 
-| Area | Location | Current role |
-| --- | --- | --- |
-| App routes | `src/routes/` | Screen-level flows and route composition |
-| Shared components | `src/components/kin/` | KIN-specific UI components |
-| Shared types | `src/lib/kin/types.ts` | Demo user, match, consent and message types |
-| Origins store | `src/lib/kin/origins-store.ts` | Validates and persists user-entered origins |
-| Stories store | `src/lib/kin/stories-store.ts` | Validates and persists migration stories |
-| Place catalogue | `src/lib/kin/places.ts` | Fixed known-place list and approximate map coordinates |
-| Map data | `src/lib/kin/map-data.ts` | Transforms saved origins/stories into map features |
-| CI | `.github/workflows/ci.yml` | Tests, lint, production build and license bundle |
+| Area              | Location                                 | Current role                                           |
+| ----------------- | ---------------------------------------- | ------------------------------------------------------ |
+| App routes        | `src/routes/`                            | Screen-level flows and route composition               |
+| Shared components | `src/components/kin/`                    | KIN-specific UI components                             |
+| Shared types      | `src/lib/kin/types.ts`                   | Demo user, match, consent and message types            |
+| Origins store     | `src/lib/kin/origins-store.ts`           | Validates and persists user-entered origins            |
+| Stories store     | `src/lib/kin/stories-store.ts`           | Validates and persists migration stories               |
+| M1 API contracts  | `src/lib/kin/api/contracts.ts`           | Shared typed Origins/Stories data contracts            |
+| M1 API boundary   | `src/lib/kin/api/kin-api.ts`             | Promise-based API interface injected into the UI       |
+| Local API adapter | `src/lib/kin/api/local-adapter.ts`       | Local-only adapter around the existing stores          |
+| API provider      | `src/components/kin/kin-api-context.tsx` | Root provider and hook for screen components           |
+| Place catalogue   | `src/lib/kin/places.ts`                  | Fixed known-place list and approximate map coordinates |
+| Map data          | `src/lib/kin/map-data.ts`                | Transforms saved origins/stories into map features     |
+| CI                | `.github/workflows/ci.yml`               | Tests, lint, production build and license bundle       |
 
 ### Browser persistence
 
@@ -52,28 +56,48 @@ Do not describe a demo match as a verified relative or a genetic result.
 
 ## 3. M1 — Origins and Stories data access boundary
 
+**Status: implemented on the isolated M1 branch.**
+
 ### Goal
 
-Introduce a small typed asynchronous boundary around the existing local stores.
-The UI should depend on a `KinApi` interface rather than calling local-storage
-store functions directly. The first adapter remains local-only; this is preparation
-for a future backend, not a backend implementation.
+The UI depends on a small typed, Promise-based `KinApi` interface instead of
+calling the Origins and Stories local stores directly. The first implementation
+is a local adapter around the existing browser storage.
 
-### Planned files
+The implementation keeps the UI dependent on `KinApi`, not on browser storage.
+`KinApiProvider` supplies `createLocalKinApi()` at the application root. The local
+adapter reads `window.localStorage` only when an API method is called, so SSR does
+not initialize or touch browser storage. The KIN Day dismissal key remains a direct,
+separate route concern.
+
+Future backend replacement: implement `KinApi` with HTTP/RPC operations and inject
+that implementation through `KinApiProvider`. The screen contracts and Origins/Stories
+component behavior should remain unchanged; a backend adapter must preserve the
+current validation and privacy semantics or introduce them deliberately in a later
+milestone.
+
+### Implementation
 
 **New**
+
 - `src/lib/kin/api/contracts.ts` — shared data contracts for Origins and Stories.
 - `src/lib/kin/api/kin-api.ts` — Promise-based `KinApi` interface.
 - `src/lib/kin/api/local-adapter.ts` — adapter wrapping the current store functions.
 - `src/components/kin/kin-api-context.tsx` — provider and hook for the API.
+- `src/components/kin/kin-api-error.tsx` — shared route-level error notice.
+- `src/components/kin/kin-api-error-message.ts` — operation-specific error text.
 - `src/lib/kin/api/local-adapter.test.ts` — adapter parity and behavior tests.
+- `src/components/kin/kin-api-context.test.tsx` — provider injection tests.
+- `src/components/kin/kin-api-error.test.tsx` — route feedback tests.
 
 **Edit**
+
 - `src/routes/origins.tsx` — use the API hook rather than directly accessing
   local-storage store functions.
 - `src/routes/__root.tsx` — provide the API context at the application root.
 
 **Keep separate**
+
 - The KIN Day dismissal key/helper remains outside `KinApi`.
 
 ### Contract coverage
@@ -103,11 +127,11 @@ storage keys, provenance/source values or story step ordering.
   or unrelated routes as part of M1.
 - Avoid broad cleanup or dependency changes.
 - Add focused tests for parity with current store behavior.
-- Run the full CI-equivalent checks before proposing a merge.
+- Run focused tests, the full test suite, lint and production build before proposing a merge.
 
 ### Acceptance criteria
 
-M1 is complete only when:
+M1 is complete when:
 
 1. Origins and Stories screens use the injected API boundary.
 2. The local adapter persists to the existing keys and returns the same shapes.
@@ -115,7 +139,7 @@ M1 is complete only when:
 4. Existing saved local data remains readable and editable.
 5. SSR does not access browser storage.
 6. Focused adapter tests and the existing full test suite pass.
-7. Lint and production build pass.
+7. Changed-file lint and production build pass.
 8. The change is reviewed before it is merged to `main`.
 
 ## 4. Suggested local workflow
